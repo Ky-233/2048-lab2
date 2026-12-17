@@ -313,8 +313,15 @@ public final class Board {
      * @return a new set with the position of every empty cell (empty if the board is full)
      */
     public Set<Position> getEmptyPositions() {
-        // TODO (Lab 1): paste your implementation of this method from Lab 1.
-        throw new UnsupportedOperationException("TODO: Board.getEmptyPositions");
+        Set<Position> emptyPositions = new HashSet<>();
+        for (int row = 0; row < size; row++) {
+            for (int col = 0; col < size; col++) {
+                if (grid[row][col].isEmpty()) {
+                    emptyPositions.add(new Position(row, col));
+                }
+            }
+        }
+        return emptyPositions;  
     }
 
     /**
@@ -323,10 +330,7 @@ public final class Board {
      * @return {@code true} if some cell is empty
      */
     public boolean hasEmptyCells() {
-        // TODO (Lab 1): paste your implementation of this method from Lab 1.
-        // Lab 2 change: the board now keeps emptyCount up to date (see the class
-        // documentation), so read emptyCount instead of scanning the grid.
-        throw new UnsupportedOperationException("TODO: Board.hasEmptyCells");
+        return emptyCount > 0;
     }
 
     /**
@@ -335,10 +339,9 @@ public final class Board {
      * @return {@code true} if no cell is empty
      */
     public boolean isFull() {
-        // TODO (Lab 1): paste your implementation of this method from Lab 1.
         // Lab 2 change: the board now keeps emptyCount up to date (see the class
         // documentation), so read emptyCount instead of scanning the grid.
-        throw new UnsupportedOperationException("TODO: Board.isFull");
+        return emptyCount == 0;
     }
 
     /**
@@ -347,10 +350,9 @@ public final class Board {
      * @return the largest cell value, or 0 if every cell is empty
      */
     public int getMaxValue() {
-        // TODO (Lab 1): paste your implementation of this method from Lab 1.
         // Lab 2 change: the board now keeps maxValue up to date (see the class
         // documentation), so read maxValue instead of scanning the grid.
-        throw new UnsupportedOperationException("TODO: Board.getMaxValue");
+        return maxValue;
     }
 
     /**
@@ -360,10 +362,9 @@ public final class Board {
      *         {@link #WINNING_VALUE}
      */
     public boolean isWinningBoard() {
-        // TODO (Lab 1): paste your implementation of this method from Lab 1.
         // Lab 2 change: the board now keeps maxValue up to date (see the class
         // documentation), so read maxValue instead of scanning the grid.
-        throw new UnsupportedOperationException("TODO: Board.isWinningBoard");
+        return maxValue >= WINNING_VALUE;
     }
 
     /**
@@ -400,8 +401,15 @@ public final class Board {
      * @throws NullPointerException if {@code direction} is {@code null}
      */
     public boolean move(Direction direction) {
-        // TODO (Lab 1): paste your implementation of this method from Lab 1.
-        throw new UnsupportedOperationException("TODO: Board.move");
+        if (direction == null){
+            throw new NullPointerException("Direction should not be null");
+        }
+        return switch (direction) {
+            case UP -> moveUp();
+            case DOWN -> moveDown();
+            case LEFT -> moveLeft();
+            case RIGHT -> moveRight();
+        };  
     }
 
     // ======================= MOVES =======================

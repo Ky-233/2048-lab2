@@ -76,8 +76,10 @@ public final class Cell {
      * @throws NullPointerException if {@code other} is {@code null}
      */
     public boolean canMergeWith(Cell other) {
-        // TODO (Lab 1): paste your implementation of this method from Lab 1.
-        throw new UnsupportedOperationException("TODO: Cell.canMergeWith");
+        if (other == null){
+            throw new NullPointerException("The other cell should not be null");
+        }
+        return !this.isEmpty() && !other.isEmpty() && (this.getValue() == other.getValue());
     }
 
     /**
@@ -92,8 +94,15 @@ public final class Cell {
      *                                  {@link #MAX_VALUE}
      */
     public Cell mergeWith(Cell other) {
-        // TODO (Lab 1): paste your implementation of this method from Lab 1.
-        throw new UnsupportedOperationException("TODO: Cell.mergeWith");
+        if (!this.canMergeWith(other)){
+            // note: null pointer check is included in canMerge()
+            throw new IllegalArgumentException("The cells cannot be merged");
+        }
+        if (this.value > MAX_VALUE / 2) {
+            // patch, to avoid overflow
+            throw new IllegalArgumentException("Merged value exceeds MAX_VALUE");
+        }
+        return new Cell(2*this.getValue());
     }
 
     /**
