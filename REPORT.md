@@ -1,12 +1,12 @@
 # Lab 2 report: Property-Based Testing and Random Test Generation
 
-Team members:
+Team members: Siyuan Liao (999019805)
 
 ## 1. Randoop runs
 
 | Run (tag) | repOK written? | Sequences | Error tests | Regression tests | Distinct problems revealed by the error tests |
 |---|---|---|---|---|---|
-| `randoop-v1` | no | | | | |
+| `randoop-v1` | no | 1954 | 0 | 860 | None |
 | `randoop-v2` | yes | | | | |
 | After the fixes (`final`) | yes | | | | |
 
@@ -14,7 +14,17 @@ Exceptions that Randoop recorded as expected in `randoop-v1`, and whether the sp
 
 | Exception | Method | Expected, according to the specification? |
 |---|---|---|
-| | | |
+| IndexOutOfBoundsException (45) | `Board.getCell` | Yes. The coordinates were outside the board. |
+| IndexOutOfBoundsException (50) | `Board.setCell` | Yes. The coordinates were outside the board. |
+| IllegalArgumentException (18) | `Board(int, long)` | Yes. The board size was zero or negative. |
+| IllegalArgumentException (18) | `Cell(int)` | Yes. The values were neither zero nor powers of two greater than or equal to 2. |
+| IllegalArgumentException (48) | `Cell.mergeWith` | Yes. At least one cell was empty. |
+| NullPointerException (1) | `Board(Board)` | Yes. The board to copy was null. |
+| NullPointerException (6) | `Cell.canMergeWith` | Yes. The other cell was null. |
+| NullPointerException (2) | `Cell.mergeWith` | Yes. The other cell was null. |
+| IllegalArgumentException (8) | `Board(int, long)` | No. A board of size 1 is valid. |
+| IllegalArgumentException (1) | `Board.addRandomTile` | No. The method should fill the last empty position and return true. |
+| ClassCastException (39) | `Board.equals` | No. Comparing a board with an object of another type should return false. |
 
 ## 2. Representation invariants
 
