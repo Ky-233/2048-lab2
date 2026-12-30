@@ -688,4 +688,92 @@ class BoardTest {
             assertArrayEquals(valuesOf(first), valuesOf(second));
         }
     }
+
+    // lab2
+    // phase 2: test repOK
+    @Test
+    @DisplayName("repOK accepts a board created by the default constructor")
+    void repOKAcceptsDefaultBoard() {
+        assertTrue(new Board().repOK());
+    }
+
+    @Test
+    @DisplayName("repOK accepts a board with a specified size")
+    void repOKAcceptsBoardWithSize() {
+        assertTrue(new Board(3).repOK());
+    }
+
+    @Test
+    @DisplayName("repOK accepts a board created with a seed")
+    void repOKAcceptsSeededBoard() {
+        assertTrue(new Board(4, 67L).repOK());
+    }
+
+    @Test
+    @DisplayName("repOK accepts a board created with a random generator")
+    void repOKAcceptsBoardWithRandom() {
+        assertTrue(new Board(4, new Random(78L)).repOK());
+    }
+
+    @Test
+    @DisplayName("repOK accepts a copy of a non-empty board")
+    void repOKAcceptsCopiedBoard() {
+        Board original = Board.of(new int[][]{
+                {2, 0},
+                {4, 8}
+        });
+        assertTrue(original.repOK());
+
+        Board copy = new Board(original);
+        assertTrue(copy.repOK());
+    }
+
+    @Test
+    @DisplayName("repOK accepts a board created from a mix of tiles and empty cells")
+    void repOKAcceptsBoardOfValues() {
+        Board board = Board.of(new int[][]{
+                {2, 0, 4},
+                {0, 8, 0},
+                {16, 0, 32}
+        });
+        assertTrue(board.repOK());
+    }
+
+    @Test
+    @DisplayName("repOK accepts a full board created from values and a random generator")
+    void repOKAcceptsBoardOfValuesWithRandom() {
+        Board board = Board.of(new int[][]{
+                {2, 4},
+                {8, 16}
+        }, new Random(91L));
+        assertTrue(board.repOK());
+    }
+
+    @Test
+    @DisplayName("repOK accepts an empty board")
+    void repOKAcceptsEmptyBoard() {
+        Board board = Board.of(new int[][]{
+                {0, 0},
+                {0, 0}
+        });
+        assertTrue(board.repOK());
+    }
+
+    @Test
+    @DisplayName("repOK accepts a one-by-one board")
+    void repOKAcceptsSingleCellBoard() {
+        assertTrue(Board.of(new int[][]{{2}}).repOK());
+    }
+
+    @Test
+    @DisplayName("repOK accepts a board with a positive score after a merge")
+    void repOKAcceptsBoardAfterMerge() {
+        Board board = Board.of(new int[][]{
+                {2, 2},
+                {0, 0}
+        });
+        assertTrue(board.moveLeft());
+        assertEquals(4, board.getScore());
+        assertTrue(board.repOK());
+    }
 }

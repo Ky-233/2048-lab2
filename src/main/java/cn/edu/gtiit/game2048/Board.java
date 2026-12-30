@@ -38,9 +38,21 @@ import randoop.CheckRep;
  * ({@link #hasEmptyCells()}, {@link #isFull()}, {@link #getMaxValue()},
  * {@link #isWinningBoard()} and {@link #isLosingBoard()}) do not scan the grid.
  *
- * <p>Representation invariant: TODO (Lab 2). Write it here, and check it in
- * {@link #repOK()}. It must include everything that the documentation of the fields
- * promises, and anything else that holds for every valid board.
+ * <p>Representation invariant:
+ * <ul>
+ *   <li>{@code size} is strictly positive.</li>
+ *   <li>{@code grid} is non-null and contains exactly {@code size} rows.</li>
+ *   <li>Each row is non-null and contains exactly {@code size} cells.</li>
+ *   <li>Each cell is non-null and satisfies its own representation invariant
+ *       as defined by {@link Cell#repOK()}.</li>
+ *   <li>{@code random} is non-null.</li>
+ *   <li>{@code score} is non-negative and divisible by 4, since every merge
+ *       increases the score by a multiple of 4.</li>
+ *   <li>{@code emptyCount} equals the actual number of empty cells in
+ *       {@code grid}.</li>
+ *   <li>{@code maxValue} equals the largest cell value in {@code grid},
+ *       or 0 if all cells are empty.</li>
+ * </ul>
  *
  * <p>This class is not thread-safe.
  */
@@ -636,8 +648,43 @@ public final class Board {
      */
     @CheckRep
     public boolean repOK() {
-        // TODO (Lab 2): check the representation invariant of the board.
-        return true;
+        if (size <= 0) {
+            return false;
+        }
+        if (grid == null || random == null){
+            return false;
+        }
+        if (grid.length != size){
+            return false;
+        }
+        // the score must be a multiple of 4:
+        // each merged new cell has value 2*(power of 2), hence must be divisible by 4
+        // the value is then added to the score, hence the score must be divisible by 4
+        if (score % 4 != 0 || score < 0){
+            return false;
+        }
+        int actualMaxValue = 0;
+        int actualEmptyCount = 0;
+        for (int r = 0; r < size; r++){
+            if (grid[r] == null || grid[r].length != size){
+                return false;
+            }
+            for (int c = 0; c < size; c++){
+                if (grid[r][c] == null){
+                    return false;
+                }
+                if (!grid[r][c].repOK()){
+                    return false;
+                }
+                if (grid[r][c].getValue() == 0){
+                    actualEmptyCount ++;
+                }
+                if (grid[r][c].getValue() > actualMaxValue){
+                    actualMaxValue = grid[r][c].getValue();
+                }
+            }
+        }
+        return actualMaxValue == maxValue && actualEmptyCount == emptyCount;
     }
 
     // ======================= OBJECT METHODS =======================

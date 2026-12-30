@@ -138,4 +138,13 @@ class CellTest {
         assertFalse(cell.equals(null));
         assertFalse(cell.equals(new Object()));
     }
+
+    // lab2
+    // phase 2: test repOK
+    @ParameterizedTest
+    @ValueSource(ints = {0, 2, 4, 16, 2048, Cell.MAX_VALUE})
+    @DisplayName("repOK accepts valid cell values")
+    void repOKAcceptsValidCells(int value) {
+        assertTrue(new Cell(value).repOK());
+    }
 }

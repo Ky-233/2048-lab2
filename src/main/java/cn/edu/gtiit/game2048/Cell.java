@@ -1,7 +1,5 @@
 package cn.edu.gtiit.game2048;
 
-import java.util.Objects;
-
 import randoop.CheckRep;
 
 /**
@@ -113,8 +111,8 @@ public final class Cell {
      */
     @CheckRep
     public boolean repOK() {
-        // TODO (Lab 2): check the representation invariant stated in the class documentation.
-        return true;
+        // note that any power of 2 has exactly one '1' in its binary expression
+        return value == 0 || (2 <= value && value <= MAX_VALUE && Integer.bitCount(value) == 1);
     }
 
     /**

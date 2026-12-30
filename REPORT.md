@@ -7,7 +7,7 @@ Team members: Siyuan Liao (999019805)
 | Run (tag) | repOK written? | Sequences | Error tests | Regression tests | Distinct problems revealed by the error tests |
 |---|---|---|---|---|---|
 | `randoop-v1` | no | 1954 | 0 | 860 | None |
-| `randoop-v2` | yes | | | | |
+| `randoop-v2` | yes | 1820 | 99 | 785 | The copy constructor does not copy `maxValue`. `moveRight()` does not update `maxValue` after merging. `setCell()` does not maintain `emptyCount` correctly. |
 | After the fixes (`final`) | yes | | | | |
 
 Exceptions that Randoop recorded as expected in `randoop-v1`, and whether the specification really allows them:
@@ -30,7 +30,14 @@ Exceptions that Randoop recorded as expected in `randoop-v1`, and whether the sp
 
 The invariant of `Board`, one clause per line, with the reason each clause must hold:
 
--
+- `size > 0` because a board must have a positive number of rows and columns.
+- `grid != null` and `grid.length == size` because the board must contain exactly `size` rows.
+- Each row of `grid` is non-null and has length `size` because the board must be square.
+- Each cell is non-null and satisfies `Cell.repOK()` because every position must contain either an empty cell or a valid tile.
+- `random != null` because a random number generator is required to place new tiles.
+- `score >= 0` and `score % 4 == 0` because the score starts at zero and each merge adds a multiple of 4.
+- `emptyCount` equals the actual number of empty cells in `grid` because `hasEmptyCells()` and `isFull()` rely on this cached value.
+- `maxValue` equals the largest tile value in `grid`, or 0 if the board is empty, because `getMaxValue()` and `isWinningBoard()` rely on this cached value.
 
 ## 3. Generators
 
